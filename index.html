@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | Jerrold R. Ducay</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+
+    <div class="theme-switch-container">
+        <label class="theme-switch">
+            <input type="checkbox" id="theme-toggle">
+            <span class="slider"></span>
+        </label>
+        <span class="theme-label">Switch Environment</span>
+    </div>
+
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <main class="profile-container">
+        
+        <section class="profile-sidebar">
+            <div class="avatar-container">
+                <div class="avatar-glow"></div>
+                <img src="download.jpg" alt="Jerrold R. Ducay" class="avatar-img">
+            </div>
+            
+            <h1 class="name">Jerrold R. Ducay</h1>
+            <span class="tag">IT Student</span>
+            
+            <div class="meta-info">
+                <div class="meta-item">
+                    <span class="meta-label">Age</span>
+                    <span class="meta-value">20 Years Old</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Course</span>
+                    <span class="meta-value">Information Technology</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Status</span>
+                    <span class="meta-value">Active Learner</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-main">
+            <h2 class="section-title">About Me</h2>
+            <p class="about-text">
+                Hello! I'm Jerrold, an Information Technology student passionate about building digital experiences and solving problems through code. When I'm not studying tech, I look for inspiration and unwind through a mix of strategic gaming, immersive reading, sports, and music.
+            </p>
+
+            <h2 class="section-title">Hobbies & Interests</h2>
+            <div class="hobbies-grid">
+                <div class="hobby-card gaming">
+                    <div class="hobby-icon">🎮</div>
+                    <div class="hobby-info">
+                        <h4>Playing Games</h4>
+                        <p>PC, Console, Strategy & RPGs</p>
+                    </div>
+                </div>
+
+                <div class="hobby-card reading">
+                    <div class="hobby-icon">📚</div>
+                    <div class="hobby-info">
+                        <h4>Light Novels & Manga</h4>
+                        <p>Fantasy, Sci-Fi & Action series</p>
+                    </div>
+                </div>
+
+                <div class="hobby-card billiards">
+                    <div class="hobby-icon">🎱</div>
+                    <div class="hobby-info">
+                        <h4>Billiards</h4>
+                        <p>Focus, precision, and physics</p>
+                    </div>
+                </div>
+
+                <div class="hobby-card music">
+                    <div class="hobby-icon">🎵</div>
+                    <div class="hobby-info">
+                        <h4>Music</h4>
+                        <p>Lo-fi rhythms and high-energy beats</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <h2 class="section-title">Connect With Me</h2>
+                <form class="contact-form" id="profile-form">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input form-textarea" id="message-field" maxlength="200" placeholder="Leave a message..." required></textarea>
+                        <span class="char-counter"><span id="char-count">0</span>/200</span>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <span>Send Message</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-notification" id="toast">
+        <span class="toast-icon">🚀</span>
+        <div class="toast-content">
+            <h4>Data Transmitted!</h4>
+            <p>Thanks Jerrold, your form submission simulation worked perfectly.</p>
+        </div>
+    </div>
+
+    <script>
+        // Theme Switch Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('change', () => {
+            document.body.classList.toggle('alternate-env');
+        });
+
+        // Form Character Counting Logic
+        const messageField = document.getElementById('message-field');
+        const charCount = document.getElementById('char-count');
+        messageField.addEventListener('input', () => {
+            charCount.textContent = messageField.value.length;
+        });
+
+        // Toast Notification Trigger Logic
+        const form = document.getElementById('profile-form');
+        const toast = document.getElementById('toast');
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            toast.classList.add('show');
+            form.reset();
+            charCount.textContent = 0;
+            
+            // Auto hide notice after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
